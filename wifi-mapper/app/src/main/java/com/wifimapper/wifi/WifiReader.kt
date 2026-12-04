@@ -25,6 +25,14 @@ class WifiReader(context: Context) {
         return if (caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) network else null
     }
 
+    /** IP address of the router (the WiFi network's default gateway), or null when not on WiFi. */
+    fun gatewayAddress(): String? {
+        val network = wifiNetwork() ?: return null
+        val routes = connectivity.getLinkProperties(network)?.routes ?: return null
+        return routes.firstOrNull { it.isDefaultRoute && it.gateway is java.net.Inet4Address }?.gateway?.hostAddress
+            ?: routes.firstOrNull { it.isDefaultRoute }?.gateway?.hostAddress
+    }
+
     /** Current connection stats, or null when not connected to WiFi. */
     @Suppress("DEPRECATION") // connectionInfo is deprecated but remains the simplest way to poll RSSI.
     fun read(): WifiSnapshot? {

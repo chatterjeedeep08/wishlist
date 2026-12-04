@@ -11,9 +11,24 @@ Android app for walking around your home, measuring WiFi at each spot, rating ea
    - ping to Cloudflare (median of 8 round trips, plus jitter)
    - 8 s download and 8 s upload test, 3 parallel streams, first 1.5 s ignored
 4. **Rankings** lists spots best to worst with download/upload, ping, band and "% of your fastest spot". The share button exports a CSV.
-5. **Verdict** answers "do I need a second router?" once 3+ spots are measured.
+5. **Ping** runs a continuous ping test for a time you choose (presets from 30 s to 1 h, or any custom number of minutes up to 6 h), every 0.5/1/2/5 s. See below.
+6. **Verdict** answers "do I need a second router?" once 3+ spots are measured.
 
 Optional: menu → "Use a floor plan image" lets you draw on a photo or sketch of your floor plan instead of the blank grid.
+
+## Continuous ping test
+
+A single speed test can miss the problem that actually annoys you: lag spikes and short drop-outs during calls or games. The Ping tab pings repeatedly and records every reply.
+
+- **Router** pings your router's IP (found automatically). This tests only the WiFi link: lag or loss here is a WiFi problem, and a second router can help.
+- **Internet** pings Cloudflare (1.1.1.1), testing WiFi plus your internet line. If the router ping is clean but this one isn't, the problem is your ISP.
+- **Custom** pings any host or IP, such as a game server.
+
+It runs as a foreground service with a notification (with a Stop button), so it keeps going with the screen off or while you use other apps. It uses real ICMP ping via the system `ping` command; on phones where that is blocked it falls back to timing TCP connections, and the method used is shown.
+
+Results: sent/received, packet loss, min/avg/median/95th-percentile/max latency, jitter, spikes over 100 ms, the longest drop-out, average signal during the test, and a graph of latency over time with lost pings marked in red. Each finished (or stopped) test is saved under "Past tests".
+
+Ping score (1-5) is the worse of packet loss (≤0.5% → 5, ≤1% → 4, ≤2.5% → 3, ≤5% → 2, more → 1) and 95th-percentile latency (<30 ms → 5, <60 → 4, <100 → 3, <200 → 2, more → 1). Jitter above 30 ms costs one point.
 
 ## Scoring (1-5)
 

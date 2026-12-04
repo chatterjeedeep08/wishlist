@@ -23,6 +23,7 @@ import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -64,6 +65,7 @@ import com.wifimapper.ui.MainViewModel
 import com.wifimapper.ui.MapScreen
 import com.wifimapper.ui.MeasureState
 import com.wifimapper.ui.MeasurementStats
+import com.wifimapper.ui.PingScreen
 import com.wifimapper.ui.RankingScreen
 import com.wifimapper.ui.ScoreBadge
 import com.wifimapper.ui.VerdictScreen
@@ -91,7 +93,7 @@ private fun AppTheme(content: @Composable () -> Unit) {
     MaterialTheme(colorScheme = scheme, content = content)
 }
 
-private enum class Tab(val title: String) { MAP("Map"), RANK("Rankings"), VERDICT("Verdict") }
+private enum class Tab(val title: String) { MAP("Map"), RANK("Rankings"), PING("Ping"), VERDICT("Verdict") }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -154,6 +156,7 @@ private fun App(vm: MainViewModel = viewModel()) {
                                 when (t) {
                                     Tab.MAP -> Icons.Default.LocationOn
                                     Tab.RANK -> Icons.AutoMirrored.Filled.List
+                                    Tab.PING -> Icons.Default.Refresh
                                     Tab.VERDICT -> Icons.Default.Info
                                 },
                                 contentDescription = null,
@@ -169,6 +172,7 @@ private fun App(vm: MainViewModel = viewModel()) {
             when (Tab.entries[tab]) {
                 Tab.MAP -> MapScreen(vm)
                 Tab.RANK -> RankingScreen(vm)
+                Tab.PING -> PingScreen()
                 Tab.VERDICT -> VerdictScreen(vm)
             }
         }
