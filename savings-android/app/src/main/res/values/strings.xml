@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SaveUp</string>
+    <string name="widget_name">Top purchase progress</string>
+    <string name="widget_description">Progress bar for the purchase you\'re saving for first</string>
+    <string name="widget_loading">Loading savings…</string>
+</resources>

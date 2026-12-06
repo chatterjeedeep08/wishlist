@@ -4,6 +4,9 @@ A React Native (Expo) app for couples to keep a **shared wishlist** of things
 they want to do, eat, visit, or receive as gifts — and to secretly plan
 surprises for each other.
 
+> Also in this repo: [`savings-android/`](savings-android/README.md), a separate
+> native Android app for saving up for a purchase, with a progress-bar home-screen widget.
+
 ## Features
 
 - **Email auth** with session persistence (Firebase Auth)
